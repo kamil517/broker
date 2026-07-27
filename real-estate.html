@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Real Estate Properties</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="real-estate.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="nav-brand">
+          <div class="logo">RealEstate</div>
+          <div class="logo-tagline">Find Your Dream Home</div>
+        </div>
+        
+        <div class="header-search-container">
+          <div class="header-search-box">
+            <i class="fas fa-search"></i>
+            <input 
+              type="text" 
+              class="header-search-input" 
+              placeholder=""
+              id="headerSearchInput"
+            >
+          </div>
+        </div>
+        
+        <div class="nav-menu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="real-estate.html" class="nav-link active">Real Estate</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="page-header">
+  <div class="container">
+    <h1>Real Estate Properties</h1>
+    <p>Find your perfect home in Ethiopia's most desirable locations</p>
+    
+    <!-- Search Input Section -->
+
+    
+    <div class="filter-row">
+      <select id="typeFilter">
+        <option value="">All Types</option>
+        <option value="villa">Villa</option>
+        <option value="apartment">Apartment</option>
+        <option value="house">House</option>
+        <option value="commercial">Commercial</option>
+        <option value="land">Land</option>
+      </select>
+      <select id="locationFilter">
+        <option value="">All Locations</option>
+        <option value="addis-ababa">Addis Ababa</option>
+        <option value="bahir-dar">Bahir Dar</option>
+        <option value="hawassa">Hawassa</option>
+        <option value="mekelle">Mekelle</option>
+      </select>
+      <select id="priceFilter">
+        <option value="">All Prices</option>
+        <option value="0-10000000">Under 10M ETB</option>
+        <option value="10000000-25000000">10M - 25M ETB</option>
+        <option value="25000000-50000000">25M - 50M ETB</option>
+        <option value="50000000-999999999">Above 50M ETB</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+      <section class="properties">
+        <div class="container">
+          <div class="properties-grid" id="propertiesGrid">
+            <!-- Adding 8 different property cards with images and details -->
+            <div
+              class="property-card"
+              data-type="villa"
+              data-location="addis-ababa"
+              data-price="45000000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="images/villa2.jpg"
+                  alt="Luxury Villa in Bole"
+                  class="property-image"
+                  data-property-id="1"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(1, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(1, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                  <span class="indicator" data-index="2"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Luxury Villa in Bole</h3>
+                <p class="location">Bole, Addis Ababa</p>
+                <p class="price">45,000,000 ETB</p>
+                <div class="features">
+                  <span>5 Bedrooms</span>
+                  <span>4 Bathrooms</span>
+                  <span>450 m²</span>
+                </div>
+                <p class="description">
+                  Stunning luxury villa featuring a private swimming pool,
+                  spacious garden, and premium finishes throughout. Located in
+                  the prestigious Bole area with 24/7 security and modern
+                  amenities.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(1)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="apartment"
+              data-location="addis-ababa"
+              data-price="8500000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="images/2bedroomapartama.jpg"
+                  alt="Modern Apartment"
+                  class="property-image"
+                  data-property-id="2"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(2, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(2, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Modern Apartment</h3>
+                <p class="location">Kazanchis, Addis Ababa</p>
+                <p class="price">8,500,000 ETB</p>
+                <div class="features">
+                  <span>3 Bedrooms</span>
+                  <span>2 Bathrooms</span>
+                  <span>120 m²</span>
+                </div>
+                <p class="description">
+                  Contemporary apartment with stunning city views and modern
+                  amenities in the heart of the city.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(2)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="house"
+              data-location="bahir-dar"
+              data-price="12000000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="images/Family House Near Lake.jpg"
+                  alt="Family House Near Lake"
+                  class="property-image"
+                  data-property-id="3"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(3, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(3, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                  <span class="indicator" data-index="2"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Family House Near Lake</h3>
+                <p class="location">Bahir Dar</p>
+                <p class="price">12,000,000 ETB</p>
+                <div class="features">
+                  <span>4 Bedrooms</span>
+                  <span>3 Bathrooms</span>
+                  <span>200 m²</span>
+                </div>
+                <p class="description">
+                  Beautiful family home with breathtaking lake views and
+                  traditional Ethiopian architectural elements.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(3)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="commercial"
+              data-location="addis-ababa"
+              data-price="75000000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="images/Commercial Building1.jpg"
+                  alt="Commercial Building"
+                  class="property-image"
+                  data-property-id="4"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(4, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(4, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Commercial Building</h3>
+                <p class="location">Megenagna, Addis Ababa</p>
+                <p class="price">75,000,000 ETB</p>
+                <div class="features">
+                  <span>5 Floors</span>
+                  <span>800 m²</span>
+                  <span>Parking Available</span>
+                </div>
+                <p class="description">
+                  Prime commercial property in the heart of Addis Ababa's
+                  business district with excellent accessibility.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(4)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="apartment"
+              data-location="hawassa"
+              data-price="6500000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="images/likesie apartama.jpg"
+                  alt="Lakeside Apartment"
+                  class="property-image"
+                  data-property-id="5"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(5, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(5, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Lakeside Apartment</h3>
+                <p class="location">Hawassa</p>
+                <p class="price">6,500,000 ETB</p>
+                <div class="features">
+                  <span>2 Bedrooms</span>
+                  <span>2 Bathrooms</span>
+                  <span>95 m²</span>
+                </div>
+                <p class="description">
+                  Serene lakeside apartment offering peaceful living with
+                  beautiful water views and modern conveniences.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(5)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="villa"
+              data-location="mekelle"
+              data-price="28000000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="images/traditional villa.jpg"
+                  alt="Traditional Villa"
+                  class="property-image"
+                  data-property-id="6"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(6, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(6, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                  <span class="indicator" data-index="2"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Traditional Villa</h3>
+                <p class="location">Mekelle</p>
+                <p class="price">28,000,000 ETB</p>
+                <div class="features">
+                  <span>6 Bedrooms</span>
+                  <span>4 Bathrooms</span>
+                  <span>350 m²</span>
+                </div>
+                <p class="description">
+                  Elegant traditional villa combining authentic Ethiopian
+                  architecture with modern conveniences.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(6)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="land"
+              data-location="addis-ababa"
+              data-price="15000000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="public/addis-ababa-land-plot.png"
+                  alt="Development Land"
+                  class="property-image"
+                  data-property-id="7"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(7, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(7, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Development Land</h3>
+                <p class="location">Lebu, Addis Ababa</p>
+                <p class="price">15,000,000 ETB</p>
+                <div class="features">
+                  <span>1000 m²</span>
+                  <span>Buildable</span>
+                  <span>Road Access</span>
+                </div>
+                <p class="description">
+                  Prime development land with excellent potential for
+                  residential or commercial projects.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(7)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="property-card"
+              data-type="house"
+              data-location="addis-ababa"
+              data-price="18500000"
+            >
+              <!-- Added image carousel container with navigation arrows -->
+              <div class="property-image-container">
+                <img
+                  src="public/addis-ababa-house.png"
+                  alt="Contemporary House"
+                  class="property-image"
+                  data-property-id="8"
+                  data-image-index="0"
+                />
+                <button
+                  class="carousel-nav prev"
+                  onclick="changePropertyImage(8, -1)"
+                >
+                  &lt;
+                </button>
+                <button
+                  class="carousel-nav next"
+                  onclick="changePropertyImage(8, 1)"
+                >
+                  &gt;
+                </button>
+                <div class="image-indicators">
+                  <span class="indicator active" data-index="0"></span>
+                  <span class="indicator" data-index="1"></span>
+                  <span class="indicator" data-index="2"></span>
+                </div>
+              </div>
+              <div class="property-content">
+                <h3>Contemporary House</h3>
+                <p class="location">CMC, Addis Ababa</p>
+                <p class="price">18,500,000 ETB</p>
+                <div class="features">
+                  <span>4 Bedrooms</span>
+                  <span>3 Bathrooms</span>
+                  <span>280 m²</span>
+                </div>
+                <p class="description">
+                  Modern house with open floor plan and high-end finishes
+                  throughout with private garden.
+                </p>
+                <div class="property-actions">
+                  <button class="btn-primary" onclick="viewProperty(8)">
+                    View Details
+                  </button>
+                  <button class="btn-secondary">Add to Favorites</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Adding property details modal -->
+    <div id="propertyModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="modalContent">
+          <!-- Property details will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2024 RealEstate. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Updated script reference from script.js to real-estate.js -->
+    <script src="real-estate.js"></script>
+  </body>
+</html>
